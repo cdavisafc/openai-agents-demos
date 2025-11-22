@@ -1,4 +1,5 @@
 import asyncio
+import sys
 
 from temporalio.client import Client
 from temporalio.contrib.pydantic import pydantic_data_converter
@@ -13,10 +14,13 @@ async def main():
         data_converter=pydantic_data_converter,
     )
 
+    # Read query from command line or use default
+    query = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "Where am I?"
+
     # Execute a workflow
     result = await client.execute_workflow(
         ToolsWorkflow.run,
-        "What is the weather in Tokio?",
+        query,
         id="tools-workflow",
         task_queue="openai-agents-task-queue",
     )

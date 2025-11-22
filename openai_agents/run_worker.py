@@ -14,7 +14,8 @@ from temporalio.contrib.openai_agents import OpenAIAgentsPlugin, ModelActivityPa
 from temporalio.contrib.pydantic import pydantic_data_converter
 from temporalio.worker import Worker
 
-from openai_agents.workflows.get_weather_activity import get_weather
+from openai_agents.workflows.get_weather_activity import get_weather_alerts
+from openai_agents.workflows.location_activities import get_ip_address, get_location_info
 from openai_agents.workflows.hello_world_workflow import HelloWorldAgent
 from openai_agents.workflows.interactive_research_workflow import (
     InteractiveResearchWorkflow,
@@ -56,7 +57,9 @@ async def main():
             InteractiveResearchWorkflow,
         ],
         activities=[
-            get_weather,
+            get_weather_alerts,
+            get_ip_address,
+            get_location_info,
             generate_pdf,
         ],
     )
